@@ -1,11 +1,12 @@
 # Claude Code Field Manual - companion repository v2.0
 
 Templates, the Ledgerline sample service, and runnable labs
-for the second edition by Nathan Tran.
+for Claude Code Field Manual by Nathan Tran.
+First Edition, Revised Printing (Editorial Version 2.0, December 2026).
 
 The [v1.0 tag](https://github.com/Vanguard-Ink/claude-code-field-manual-companion/tree/v1.0)
 preserves the first edition's exact source and historical
-measurements. This checkout is the local v2.0 candidate.
+measurements. Use the v2.0 release tag for the revised printing.
 See [ERRATA.md](ERRATA.md) for runtime and evidence status.
 
 ## Quick Start (Windows, macOS and Linux)

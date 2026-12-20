@@ -103,7 +103,7 @@ def repository(tmp_path):
 @pytest.mark.parametrize("changed", [
     "tests/test_app.py", ".claude/dod.json", "conftest.py",
     "pytest.ini", "pytest.toml", "lib/conftest.py",
-    "src/new.py",
+    "src/new.py", ".gitignore",
 ])
 def test_fence_rejects_committed_config_or_test(repository, changed):
     repo, base = repository
@@ -122,6 +122,31 @@ def test_independent_grade_success_and_failure(repository):
     assert receipt["status"] == "PASSED", receipt
     app.write_text("BROKEN=True\n", encoding="utf-8")
     assert grade(repo, base)["status"] == "BLOCKED"
+
+
+def test_clean_tree_grade_does_not_create_cache(repository):
+    repo, base = repository
+    assert git(repo, "status", "--porcelain") == ""
+    receipt = grade(repo, base)
+    assert receipt["status"] == "PASSED", receipt
+    assert receipt["paths"] == []
+    assert not (repo / ".pytest_cache").exists()
+    assert git(repo, "status", "--porcelain") == ""
+
+
+def test_post_test_fence_records_rejection_paths(repository, monkeypatch):
+    import dod_step
+
+    repo, base = repository
+
+    def mutate(root, config):
+        (root / ".gitignore").write_text("changed\n", encoding="utf-8")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    monkeypatch.setattr(dod_step, "run_tests", mutate)
+    receipt = grade(repo, base)
+    assert receipt["status"] == "BLOCKED", receipt
+    assert receipt["paths"] == [".gitignore"]
 
 
 def test_unknown_base(repository):

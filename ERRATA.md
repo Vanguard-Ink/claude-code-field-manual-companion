@@ -2,7 +2,7 @@
 
 Checked 2026-12-20. The original first-edition source remains
 at v1.0 (728133a874bc0339f2610b0cda1d927532c894e2).
-Corrections here apply to the local second-edition candidate.
+Corrections here apply to the First Edition, Revised Printing (Editorial Version 2.0, December 2026).
 
 | Area | v2.0 correction and compatibility |
 | --- | --- |
@@ -39,6 +39,25 @@ natural compaction, policy enforcement, proxy deployment and
 actual telemetry exporter observations remain pending.
 The local fixtures establish deterministic behavior. Remote
 CI matrix jobs can be observed after the Stage 10 publication.
+
+## Clean-tree CI verification (2026-12-20)
+
+The initial December receipt at e24a6b9 reported 119 pytest
+passes. An independent clean-tree retest found 117 passes and
+two CI failures because nested pytest created
+.pytest_cache/.gitignore inside the graded tree. The corrected
+grader disables the cache provider in its fixed argument list,
+retains the protected configuration fence, and includes
+post-test rejection paths in its receipt.
+
+With Python 3.11.15 and a fresh system-temp basetemp, the
+corrected suite returned 122 passed in 50.14 seconds,
+including the eleven original fan-out outcomes and clean-tree,
+protected .gitignore and post-test mutation regressions.
+The offline selftest returned 29/29 groups passed; template
+validation returned 15/15 JSON files OK. Optional LAB-14 key
+validation was unrun because the pinned Roundup cache was
+unavailable. Authenticated runs and remote CI remain pending.
 
 ## Sources (retrieved 2026-12-20)
 

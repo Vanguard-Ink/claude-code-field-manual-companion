@@ -95,7 +95,8 @@ def run_tests(root, config, timeout=120):
     }
     env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     return subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", str(path)],
+        [sys.executable, "-m", "pytest", "-q",
+         "-p", "no:cacheprovider", str(path)],
         cwd=root, env=env, stdin=subprocess.DEVNULL,
         capture_output=True, encoding="utf-8", timeout=timeout,
     )
@@ -120,7 +121,7 @@ def grade(root, base):
         after = git(root, "diff", "--binary", base, "--")
         bad = fence(root, base, allowed)
         receipt.update(
-            base=base, returncode=result.returncode,
+            base=base, returncode=result.returncode, paths=bad,
             tree_digest=hashlib.sha256(
                 (base + "\n" + after).encode("utf-8")
             ).hexdigest(),
