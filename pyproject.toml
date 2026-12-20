@@ -9,7 +9,7 @@ test = ["pytest>=8,<10", "jsonschema>=4,<5", "tenacity>=8.2", "tzdata>=2024.1", 
 
 [tool.pytest.ini_options]
 testpaths = ["sample-app/packages", "sample-app/tests", "tools/tests"]
-addopts = "-ra --strict-markers --import-mode=importlib --basetemp=runs/pytest-temp"
+addopts = "-ra --strict-markers --import-mode=importlib"
 python_files = ["test_*.py"]
 pythonpath = [
   ".", "tools",
