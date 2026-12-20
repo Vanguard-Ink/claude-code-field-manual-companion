@@ -6,6 +6,7 @@ description: >-
   in the main session.
 tools: Bash, Read, Grep
 model: haiku
+effort: medium
 maxTurns: 15
 ---
 

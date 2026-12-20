@@ -1,12 +1,12 @@
-# Done — Cap late fees at 10%
+# Done - Cap late fees at 10%
 
 ## Target (must go fail → pass)
 - tests/acceptance/test_t03_late_fee_cap.py
   (committed before the task starts)
 
 ## No regressions (must stay pass → pass)
-- `make test`  exits 0
-- `make lint typecheck`  exits 0
+- `python -m pytest`  exits 0
+- `python -m ruff check .` and `python -m mypy`  exits 0
 
 ## Fence (must not change)
 - tests/acceptance/

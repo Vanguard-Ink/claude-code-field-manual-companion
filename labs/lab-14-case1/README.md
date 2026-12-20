@@ -53,3 +53,18 @@ Copies the workspace to `<run>/grade-ws` and checks there:
 Both pilot trials valid (`invalid` column empty), grader matches a hand
 check of the diff, at least one compaction per variant, and tokens within
 the spec's estimate (pilot 6.5-13M). Otherwise stop and re-plan.
+
+## v2.0 verification status
+
+The protocol above preserves the first-edition experiment.
+Start a fresh workspace using:
+
+```text
+python tools/new_run.py --help
+```
+
+Run the independent grader outside the workspace. The v2.0
+Python entry points and offline checks are in the root README.
+A new trial must record its exact version and receipt.
+Historical result claims remain attributed to v1.0; no new
+live model outcome is established by Stage 2 fixture checks.

@@ -1,0 +1,62 @@
+[
+  {
+    "developer": "dev-fixture",
+    "task": "task-fixture",
+    "trial": 1,
+    "variant": "baseline",
+    "package_digest": "fixture-base",
+    "passed": true,
+    "claimed_done": true,
+    "invalid": false,
+    "unexpected_denial": false,
+    "telemetry_present": true,
+    "canary_hits": 0,
+    "seconds": 20,
+    "cost_usd": "0.25"
+  },
+  {
+    "developer": "dev-fixture",
+    "task": "task-fixture",
+    "trial": 2,
+    "variant": "baseline",
+    "package_digest": "fixture-base",
+    "passed": true,
+    "claimed_done": true,
+    "invalid": false,
+    "unexpected_denial": false,
+    "telemetry_present": true,
+    "canary_hits": 0,
+    "seconds": 20,
+    "cost_usd": "0.25"
+  },
+  {
+    "developer": "dev-fixture",
+    "task": "task-fixture",
+    "trial": 1,
+    "variant": "package",
+    "package_digest": "fixture-package",
+    "passed": true,
+    "claimed_done": true,
+    "invalid": false,
+    "unexpected_denial": false,
+    "telemetry_present": true,
+    "canary_hits": 0,
+    "seconds": 20,
+    "cost_usd": "0.25"
+  },
+  {
+    "developer": "dev-fixture",
+    "task": "task-fixture",
+    "trial": 2,
+    "variant": "package",
+    "package_digest": "fixture-package",
+    "passed": true,
+    "claimed_done": true,
+    "invalid": false,
+    "unexpected_denial": false,
+    "telemetry_present": true,
+    "canary_hits": 0,
+    "seconds": 20,
+    "cost_usd": "0.25"
+  }
+]

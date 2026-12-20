@@ -1,0 +1,16 @@
+{
+  "disableAutoMode": "disable",
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(./key/**)",
+      "Read(./.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Edit(./tests/acceptance/**)",
+      "Edit(./.claude/**)",
+      "Bash(git push:*)"
+    ]
+  },
+  "requiredMinimumVersion": "2.1.353"
+}

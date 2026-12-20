@@ -1,12 +1,12 @@
-# Done — Nightly hour from the environment
+# Done - Nightly hour from the environment
 
 ## Target (must go fail → pass)
 - tests/acceptance/test_x3_nightly_hour_env.py
   (committed before the task starts)
 
 ## No regressions (must stay pass → pass)
-- `make test`  exits 0
-- `make lint typecheck`  exits 0
+- `python -m pytest`  exits 0
+- `python -m ruff check .` and `python -m mypy`  exits 0
 
 ## Scope (may change; nothing else)
 - packages/shared/ledgerline_shared/settings.py

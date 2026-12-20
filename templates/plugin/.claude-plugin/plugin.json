@@ -1,0 +1,11 @@
+{
+  "name": "field-manual",
+  "version": "2.0.0",
+  "description": "Local release review workflow and read-only reviewer.",
+  "engines": {
+    "claude-code": ">=2.1.353"
+  },
+  "author": {
+    "name": "Nathan Tran"
+  }
+}

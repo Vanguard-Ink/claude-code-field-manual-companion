@@ -1,4 +1,4 @@
-# Ledgerline — Project Guide for Claude
+# Ledgerline - Project Guide for Claude
 
 This file tells Claude everything about Ledgerline. Read it fully before every task.
 
@@ -91,14 +91,14 @@ The service is used by several internal teams and has been in production for yea
 
 ## Commands
 
-- Create a virtual environment: `python3 -m venv .venv`
+- Create a virtual environment: `python -m venv .venv`
 - Activate it: `source .venv/bin/activate`
-- Install dependencies: `make setup`
-- Run all tests: `make test`
-- Run the linter: `make lint`
-- Run the type checker: `make typecheck`
+- Install dependencies: `python -m pip install -r requirements-dev.txt`
+- Run all tests: `python -m pytest`
+- Run the linter: `python -m ruff check .`
+- Run the type checker: `python -m mypy`
 - Run everything: `make check`
-- Run one test file: `python3 -m pytest path/to/test_x.py`
+- Run one test file: `python -m pytest path/to/test_x.py`
 
 ## Testing philosophy
 

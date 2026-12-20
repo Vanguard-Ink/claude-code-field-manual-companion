@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "developers": [
+    "dev-fixture"
+  ],
+  "tasks": [
+    "task-fixture"
+  ],
+  "k": 2,
+  "variants": [
+    "baseline",
+    "package"
+  ],
+  "package_digests": {
+    "baseline": "fixture-base",
+    "package": "fixture-package"
+  },
+  "thresholds": {
+    "min_pass_rate": 1,
+    "max_false_done": 0,
+    "min_telemetry_rate": 1,
+    "max_cost_usd": 5,
+    "max_seconds": 120
+  }
+}

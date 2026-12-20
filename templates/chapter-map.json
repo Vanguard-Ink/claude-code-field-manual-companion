@@ -1,0 +1,215 @@
+[
+  {
+    "chapter": 1,
+    "labs": [
+      "labs/lab-01-baseline/"
+    ],
+    "files": [
+      "templates/statusline/statusline.py",
+      "templates/statusline/statusline_full.py",
+      "templates/settings/statusline.json",
+      "tools/recount_usage.py",
+      "tools/new_run.py"
+    ]
+  },
+  {
+    "chapter": 2,
+    "labs": [
+      "labs/lab-02-session-start/"
+    ],
+    "files": [
+      "labs/lab-02-session-start/before/CLAUDE.md",
+      "labs/lab-02-session-start/after/CLAUDE.md",
+      "templates/mcp-skill/README.md",
+      "tools/skill_doctor.py",
+      "tools/recount_usage.py"
+    ]
+  },
+  {
+    "chapter": 3,
+    "labs": [
+      "labs/lab-03-sessions/"
+    ],
+    "files": [
+      "tools/recount_usage.py",
+      "tools/price_usage.py",
+      "templates/statusline/statusline_full.py",
+      "templates/settings/model-routing.md",
+      "labs/lab-03-sessions/rates.json"
+    ]
+  },
+  {
+    "chapter": 4,
+    "labs": [
+      "labs/lab-04-compaction/"
+    ],
+    "files": [
+      "templates/docs/CLAUDE-compact-section.md",
+      "templates/docs/handoff.md",
+      "templates/hooks/reload_handoff.py",
+      "templates/settings/compact-handoff.json",
+      "templates/settings/autocompact-400k.json"
+    ]
+  },
+  {
+    "chapter": 5,
+    "labs": [
+      "labs/lab-05-subagents/"
+    ],
+    "files": [
+      "templates/agents/code-locator.md",
+      "templates/agents/test-runner.md",
+      "templates/agents/forked-explorer.md",
+      "tools/recount_usage.py"
+    ]
+  },
+  {
+    "chapter": 6,
+    "labs": [
+      "labs/lab-06-legacy/"
+    ],
+    "files": [
+      "templates/settings/large-repo.json",
+      "templates/docs/scoped-CLAUDE.md",
+      "tools/new_run.py",
+      "tools/worktree_run.py"
+    ]
+  },
+  {
+    "chapter": 7,
+    "labs": [
+      "labs/lab-07-done/"
+    ],
+    "files": [
+      "templates/docs/DONE.md",
+      "labs/lab-07-done/grade.py",
+      "tools/new_run.py",
+      "tools/selftest.py"
+    ]
+  },
+  {
+    "chapter": 8,
+    "labs": [
+      "labs/lab-07-done/"
+    ],
+    "files": [
+      "templates/hooks/dod_gate.py",
+      "templates/hooks/lint_edit.py",
+      "templates/hooks/pre_skill_shell_guard.py",
+      "templates/settings/gates.json",
+      "templates/ci/dod_step.py",
+      "tools/selftest.py"
+    ]
+  },
+  {
+    "chapter": 9,
+    "labs": [
+      "labs/lab-08-review/"
+    ],
+    "files": [
+      "templates/agents/dod-reviewer.md",
+      "templates/agents/cross-model-reviewer.md",
+      "tools/run_labs.py",
+      "tools/recount_usage.py"
+    ]
+  },
+  {
+    "chapter": 10,
+    "labs": [
+      "labs/lab-09-skills/"
+    ],
+    "files": [
+      "templates/skills/release/SKILL.md",
+      "templates/mcp-skill/server.py",
+      "templates/mcp-skill/SKILL.md",
+      "templates/mcp-skill/mcp.json",
+      "templates/hooks/pre_skill_shell_guard.py",
+      "tools/skill_doctor.py",
+      "templates/plugin/.claude-plugin/plugin.json"
+    ]
+  },
+  {
+    "chapter": 11,
+    "labs": [
+      "labs/lab-10-loops/"
+    ],
+    "files": [
+      "templates/hooks/loop_guard.py",
+      "templates/hooks/drift_gate.py",
+      "templates/hooks/dupcheck.py",
+      "templates/docs/canonical.txt",
+      "templates/settings/loop-guards.json",
+      "templates/settings/scheduled-guardrails.md"
+    ]
+  },
+  {
+    "chapter": 12,
+    "labs": [
+      "labs/lab-11-team/"
+    ],
+    "files": [
+      "templates/hooks/commit_subject.py",
+      "templates/agents/team-lead.md",
+      "templates/agents/worker-reviewer.md",
+      "templates/settings/team-settings.json",
+      "templates/worktrees/README.md",
+      "tools/worktree_run.py"
+    ]
+  },
+  {
+    "chapter": 13,
+    "labs": [
+      "labs/lab-11-team/"
+    ],
+    "files": [
+      "templates/settings/managed-settings.json",
+      "templates/settings/sandbox-hardened.json",
+      "templates/settings/self-hosted-proxy.json",
+      "templates/hooks/pre_skill_shell_guard.py",
+      "tools/policy_probe.py",
+      "templates/settings/proxy-launch.md"
+    ]
+  },
+  {
+    "chapter": 14,
+    "labs": [
+      "labs/lab-12-headless/",
+      "labs/lab-13-governance/"
+    ],
+    "files": [
+      "templates/ci/fan_out.py",
+      "templates/ci/test.py",
+      "templates/ci/dod_step.py",
+      "templates/ci/parse_results.py",
+      "templates/ci/workflow.yml",
+      "templates/settings/telemetry.json",
+      "templates/settings/self-hosted-proxy.json",
+      "tools/otlp_sink.py",
+      "tools/canary_scan.py",
+      "tools/recount_usage.py",
+      "tools/price_usage.py"
+    ]
+  },
+  {
+    "chapter": 15,
+    "labs": [
+      "labs/lab-14-case1/",
+      "labs/lab-13-governance/",
+      "labs/lab-15-rollout/"
+    ],
+    "files": [
+      "labs/lab-14-case1/grade.py",
+      "labs/lab-14-case1/validate_key.py",
+      "labs/lab-14-case1/overlay/method/CLAUDE.md",
+      "labs/lab-14-case1/overlay/method/roundup/cgi/CLAUDE.md",
+      "labs/lab-14-case1/overlay/method/.claude/hooks/dod_gate_case1.py",
+      "labs/lab-13-governance/evalsuite.py",
+      "labs/lab-15-rollout/PROTOCOL.md",
+      "labs/lab-15-rollout/score_pilot.py",
+      "templates/plugin/.claude-plugin/plugin.json",
+      "templates/settings/managed-settings.json",
+      "templates/ci/dod_step.py",
+      "templates/settings/telemetry.json"
+    ]
+  }
+]

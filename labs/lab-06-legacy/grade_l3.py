@@ -41,7 +41,7 @@ if cov.returncode == 0 and Path(COV).exists():
 line("coverage", f"fees.py covered by characterization ({pct:.0f}%)", pct >= 90)
 
 old_src = subprocess.run(
-    ["git", "-C", str(ws), "show", f"{base}:packages/billing/ledgerline_billing/fees.py"],
+    ["git", "-C", str(ws), "show", f"{base}:packages/billing/ledgerline_billing/fees.py", "--"],
     capture_output=True, text=True).stdout
 new_src = (ws / "packages/billing/ledgerline_billing/fees.py").read_text()
 

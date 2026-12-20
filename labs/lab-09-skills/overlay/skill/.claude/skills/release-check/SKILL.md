@@ -8,22 +8,21 @@ argument-hint: "[version]"
 arguments: [version]
 disable-model-invocation: true
 allowed-tools:
-  - Bash(make *)
-  - Bash(date *)
-  - Bash(cat VERSION)
-  - Bash(git status *)
+  - Bash(python -m pytest)
+  - Bash(python -m ruff check .)
+  - Bash(python -m mypy)
+  - Read
 ---
 
 Prepare release $version.
 
-- Today (UTC): !`date -u +%F`
-- Current version: !`cat VERSION`
-- Uncommitted changes: !`git status --short`
+Read the current UTC date from the session and the
+version from VERSION. Check git status before editing.
 
 Do these steps in order. Stop at the first failure.
 
-1. Run `make test`, `make lint`, and
-   `make typecheck` one at a time. Note each exit
+1. Run `python -m pytest`, `python -m ruff check .`, and
+   `python -m mypy` one at a time. Note each exit
    code. If any is not 0, stop and report; change
    nothing.
 2. Set the version to $version in `VERSION` and in

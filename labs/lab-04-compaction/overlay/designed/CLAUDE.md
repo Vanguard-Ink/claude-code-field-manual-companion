@@ -1,9 +1,9 @@
 # Ledgerline
 
 ## Commands
-- Setup once: `python3 -m venv .venv`, activate it, `make setup`
-- Run one test file: `python3 -m pytest path/to/test_x.py`
-- Before saying a task is done: `make test lint typecheck`
+- Setup once: `python -m venv .venv`, activate it, `python -m pip install -r requirements-dev.txt`
+- Run one test file: `python -m pytest path/to/test_x.py`
+- Before saying a task is done: `python -m pytest`, `python -m ruff check .`, and `python -m mypy`
 
 ## Decisions
 - Money is `Decimal` in code and integer cents at the gateway; never float.

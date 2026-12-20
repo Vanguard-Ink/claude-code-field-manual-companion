@@ -1,6 +1,6 @@
 # Commands
-- Test one file: python3 -m pytest path/to/test_x.py
-- Before any commit: make test lint typecheck
+- Test one file: python -m pytest path/to/test_x.py
+- Before any commit: python -m pytest, python -m ruff check ., python -m mypy
 
 # Decisions
 - Money is Decimal in code, integer cents at the

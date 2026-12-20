@@ -1,0 +1,6 @@
+{
+  "allowed_paths": [
+    "src/app.py"
+  ],
+  "test_path": "tests"
+}

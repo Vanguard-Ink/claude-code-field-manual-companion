@@ -20,12 +20,13 @@ import argparse
 import json
 import os
 import statistics
+import sys
 import subprocess
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RUNS = Path(os.environ.get("CCFM_RUNS", Path.home() / "ccfm-runs"))
+RUNS = Path(os.environ.get("CCFM_RUNS", ROOT / "runs"))
 ap = argparse.ArgumentParser()
 ap.add_argument("--labs", default="lab-07,lab-10")
 ap.add_argument("--no-regrade", action="store_true")
@@ -53,7 +54,7 @@ def usage(run: Path):
 
 cells = defaultdict(list)   # (lab, variant, item) -> [(pass, tokens, cost)]
 for lab in args.labs.split(","):
-    grader = next((ROOT / "labs").glob(f"{lab}-*/grade.sh"), None)
+    grader = next((ROOT / "labs").glob(f"{lab}-*/grade.py"), None)
     for run in sorted(RUNS.glob(f"{lab}-*")):
         meta = run / "meta"
         if not (meta / "variant").exists():
@@ -62,7 +63,7 @@ for lab in args.labs.split(","):
         if not has:          # interrupted before a result was recorded
             continue
         if grader and not args.no_regrade:
-            ok = subprocess.run([str(grader), str(run)], capture_output=True).returncode == 0
+            ok = subprocess.run([sys.executable, str(grader), str(run)], capture_output=True).returncode == 0
         else:
             ok = (meta / "grade").exists() and (meta / "grade").read_text().strip() == "PASS"
         key = (lab, (meta / "variant").read_text().strip(), (meta / "item").read_text().strip())

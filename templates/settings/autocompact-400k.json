@@ -1,0 +1,20 @@
+{
+  "autoCompactWindow": 400000,
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/reload_handoff.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

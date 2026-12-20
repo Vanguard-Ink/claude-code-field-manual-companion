@@ -1,4 +1,4 @@
-# LAB-12 — Headless runs: reproducible, capped, isolated (Chapter 14)
+# LAB-12 - Headless runs: reproducible, capped, isolated (Chapter 14)
 
 **Measures:**
 - **Part A, reproducibility.** Five identical `claude -p --json-schema` runs that report the test suite's status as JSON. For each run, the grader records whether `structured_output` was present and valid, whether the counts match what the grader's own `pytest` run reports, and the run's tokens, cost and time.
@@ -21,3 +21,18 @@ The runner adds the extra flags itself: `--json-schema` (from `schema.json`), `-
 **Time:** about 20 minutes, 15 sessions (17 with an API key).
 
 **By hand:** run the same commands from `tools/run-labs.py` (`lab12`) in a workspace created by `tools/new-run.sh lab-12 <variant> [item]`.
+
+## v2.0 verification status
+
+The protocol above preserves the first-edition experiment.
+Start a fresh workspace using:
+
+```text
+python tools/new_run.py --help
+```
+
+Run the independent grader outside the workspace. The v2.0
+Python entry points and offline checks are in the root README.
+A new trial must record its exact version and receipt.
+Historical result claims remain attributed to v1.0; no new
+live model outcome is established by Stage 2 fixture checks.

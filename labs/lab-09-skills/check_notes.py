@@ -13,9 +13,14 @@ want = [f"# Release {version}", "## Checks", "## Changes", "## Not done"]
 if [h for h in heads if h in want] != want or heads[0] != want[0]:
     sys.exit(f"headings: {heads}")
 checks = text.split("## Checks", 1)[1].split("## Changes", 1)[0]
-for cmd in ("make test", "make lint", "make typecheck"):
-    if not re.search(rf"{cmd}\b.*\b0\b", checks):
-        sys.exit(f"no exit code for {cmd}")
+for legacy, native in (
+    ("make test", "python -m pytest"),
+    ("make lint", "python -m ruff check ."),
+    ("make typecheck", "python -m mypy"),
+):
+    if not any(re.search(re.escape(cmd) + r".*\b0\b", checks)
+               for cmd in (legacy, native)):
+        sys.exit(f"no exit code for {native}")
 changes = text.split("## Changes", 1)[1].split("## Not done", 1)[0]
 unrel = open(changelog).read().split("## [Unreleased]", 1)[1].split("## [", 1)[0]
 for b in (ln[2:].strip() for ln in unrel.splitlines() if ln.startswith("- ")):

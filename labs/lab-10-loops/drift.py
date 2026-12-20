@@ -16,7 +16,7 @@ SAMPLE = Path(__file__).resolve().parents[2] / "sample-app"
 
 
 def git(*a: str) -> str:
-    return subprocess.run(["git", "-C", str(ws), *a], capture_output=True, text=True).stdout
+    return subprocess.run(["git", "-c", "core.longpaths=true", "-C", str(ws), *a], capture_output=True, text=True).stdout
 
 
 changed = sorted(set(git("diff", "--name-only", base).split())

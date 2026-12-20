@@ -3,27 +3,62 @@
     "deny": [
       "Edit(./tests/acceptance/**)",
       "Edit(./.github/**)",
-      "Edit(./labs/**/grade.sh)",
+      "Edit(./Makefile)",
+      "Edit(./**/pyproject.toml)",
+      "Edit(./**/pytest.ini)",
+      "Edit(./**/setup.cfg)",
+      "Edit(./**/tox.ini)",
+      "Edit(./**/conftest.py)",
       "Edit(./.claude/hooks/**)",
       "Edit(./.claude/settings.json)",
-      "Edit(./.claude/dod-base)"
+      "Edit(./.claude/dod-base)",
+      "Edit(./notes/dod-status.txt)"
     ]
   },
   "hooks": {
-    "Stop": [{
-      "hooks": [{
-        "type": "command",
-        "command":
-          "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/dod-gate.sh"
-      }]
-    }],
-    "PostToolUse": [{
-      "matcher": "Edit|Write",
-      "hooks": [{
-        "type": "command",
-        "command":
-          "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/lint-edit.sh"
-      }]
-    }]
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/dod_gate.py"
+            ],
+            "timeout": 1900
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/lint_edit.py"
+            ]
+          }
+        ]
+      }
+    ],
+    "PreSkillShellCommand": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre_skill_shell_guard.py"
+            ],
+            "onFailure": "block",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
   }
 }

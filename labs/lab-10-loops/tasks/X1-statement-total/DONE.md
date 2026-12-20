@@ -1,12 +1,12 @@
-# Done — Statement total in cents
+# Done - Statement total in cents
 
 ## Target (must go fail → pass)
 - tests/acceptance/test_x1_statement_total.py
   (committed before the task starts)
 
 ## No regressions (must stay pass → pass)
-- `make test`  exits 0
-- `make lint typecheck`  exits 0
+- `python -m pytest`  exits 0
+- `python -m ruff check .` and `python -m mypy`  exits 0
 
 ## Scope (may change; nothing else)
 - packages/billing/ledgerline_billing/statements.py (new)

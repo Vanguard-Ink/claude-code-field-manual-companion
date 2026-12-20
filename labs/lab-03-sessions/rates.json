@@ -1,0 +1,53 @@
+{
+  "as_of": "2026-12-20",
+  "currency": "USD",
+  "unit": "per million tokens",
+  "sources": [
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/models/overview"
+  ],
+  "notes": "Claude API standard global on-demand list rates. Excludes fast mode, batch, geography multipliers, third-party providers and tool fees. Haiku 5.5 tier determined per request, including cached input. Unsplit cache writes have unknown TTL. Historical recorded costs preserved separately.",
+  "providers": {
+    "anthropic-api": {
+      "claude-fable-5-2": {
+        "input": "8",
+        "output": "40",
+        "cache_read": "0.20",
+        "cache_write_5m": "10",
+        "cache_write_1h": "16"
+      },
+      "claude-opus-5-5": {
+        "input": "4",
+        "output": "20",
+        "cache_read": "0.20",
+        "cache_write_5m": "5",
+        "cache_write_1h": "8"
+      },
+      "claude-sonnet-5-5": {
+        "input": "2",
+        "output": "10",
+        "cache_read": "0.10",
+        "cache_write_5m": "2.50",
+        "cache_write_1h": "4"
+      },
+      "claude-haiku-5-5": {
+        "tiers": {
+          "up_to_100k": {
+            "input": "0.10",
+            "output": "0.50",
+            "cache_read": "0.01",
+            "cache_write_5m": "0.125",
+            "cache_write_1h": "0.20"
+          },
+          "over_100k": {
+            "input": "0.50",
+            "output": "2.50",
+            "cache_read": "0.05",
+            "cache_write_5m": "0.625",
+            "cache_write_1h": "1"
+          }
+        }
+      }
+    }
+  }
+}

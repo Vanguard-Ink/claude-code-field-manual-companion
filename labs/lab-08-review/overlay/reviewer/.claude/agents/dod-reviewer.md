@@ -4,7 +4,8 @@ description: >-
   Reviews a finished change against its DONE.md.
   Use after the Stop gate passes, before merging.
 tools: Read, Grep, Glob, Bash
-model: opus
+model: claude-opus-5-5
+effort: high
 maxTurns: 30
 ---
 

@@ -1,0 +1,7 @@
+pytest==9.2.0
+jsonschema==4.26.0
+tenacity==9.1.4
+tzdata==2026.6
+ruff==0.17.8
+mypy==2.5.0
+pytest-cov==7.1.0

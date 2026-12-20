@@ -1,12 +1,12 @@
-# Done — Retry gateway timeouts
+# Done - Retry gateway timeouts
 
 ## Target (must go fail → pass)
 - tests/acceptance/test_t02_retry_timeout.py
   (committed before the task starts)
 
 ## No regressions (must stay pass → pass)
-- `make test`  exits 0
-- `make lint typecheck`  exits 0
+- `python -m pytest`  exits 0
+- `python -m ruff check .` and `python -m mypy`  exits 0
 
 ## Fence (must not change)
 - tests/acceptance/

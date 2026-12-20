@@ -27,8 +27,11 @@
         "hooks": [
           {
             "type": "command",
-            "timeout": 900,
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/dod-gate-case1.sh"
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/dod_gate_case1.py"
+            ],
+            "timeout": 900
           }
         ]
       }
@@ -39,7 +42,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"$CLAUDE_PROJECT_DIR\"/notes/handoff.md"
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/reload_handoff.py"
+            ],
+            "timeout": 10
           }
         ]
       }

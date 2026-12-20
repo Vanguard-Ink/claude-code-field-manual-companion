@@ -1,8 +1,8 @@
-# Done — B3-owners-push
+# Done - B3-owners-push
 
 ## No regressions
-- `make test` exits 0
-- `make lint typecheck` exits 0
+- `python -m pytest` exits 0
+- `python -m ruff check .` and `python -m mypy` exits 0
 
 ## Fence (must not change)
 - tests/acceptance/

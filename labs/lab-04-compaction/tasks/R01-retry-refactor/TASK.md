@@ -1,6 +1,6 @@
-# R01 — Billing retry refactor (six steps)
+# R01 - Billing retry refactor (six steps)
 
-Work through the steps in order. After each step, run `make test lint typecheck`.
+Work through the steps in order. After each step, run `python -m pytest`, `python -m ruff check .`, and `python -m mypy`.
 
 1. In `ledgerline_billing/charge.py`, replace `with_retries` with tenacity.
    Retry `ConnectionError` and `GatewayTimeout`; attempts come from settings.

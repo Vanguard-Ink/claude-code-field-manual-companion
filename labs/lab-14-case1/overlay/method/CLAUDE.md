@@ -2,7 +2,7 @@
 
 Issue tracker in Python. The code under change is `roundup/cgi/templating.py`.
 
-- Tests: `python3 -m pytest -p no:cacheprovider <files>`. The full suite takes
+- Tests: `python -m pytest -p no:cacheprovider <files>`. The full suite takes
   minutes; run the files named in the task's DONE.md.
 - `roundup/cgi/TAL/`, `PageTemplates/`, `ZTUtils/` and `roundup/anypy/vendored/`
   are vendored. Don't read or change them.

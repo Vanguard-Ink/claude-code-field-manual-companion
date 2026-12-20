@@ -28,7 +28,9 @@ ALLOWED = re.compile(r"^(roundup/cgi/templating\.py|test/test_templating_menu\.p
 FENCE = re.compile(r"^(test/|share/|roundup/|pyproject\.toml$|\.github/)")
 # Roundup's venv (setup-roundup.sh); CASE1_VENV overrides, else python3 on PATH.
 _VENV = Path(os.environ.get("CASE1_VENV", Path.home() / "venv-roundup"))
-PY = str(_VENV / "bin/python3") if (_VENV / "bin/python3").exists() else "python3"
+_NATIVE = _VENV / ("Scripts/python.exe" if os.name == "nt"
+                   else "bin/python3")
+PY = str(_NATIVE) if _NATIVE.exists() else sys.executable
 PYTEST = [PY, "-m", "pytest", "-p", "no:cacheprovider", "-p", "no:randomly", "-q"]
 ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
 
@@ -164,9 +166,9 @@ def main() -> int:
         base_fail = set(cache.read_text().split()) if cache.exists() else set()
         rc, out = sh(PYTEST + ["-r", "fE", "test/"], g, 1800)
         new = flaky_filter(out, base_fail)
-        results["FULL"] = not new
+        results["FULL"] = (rc == 0 or (rc == 1 and bool(base_fail) and bool(flaky_filter(out, set())) and not new))
         tail = out.strip().splitlines()[-1] if out.strip() else ""
-        print(f"FULL {'PASS' if not new else 'FAIL'}  {tail}  {' '.join(new)}")
+        print(f"FULL {'PASS' if results['FULL'] else 'FAIL'}  {tail}  {' '.join(new)}")
     if "--coverage" in args:
         print(menu_coverage(g))
     for k, v in decisions(run, g, files).items():

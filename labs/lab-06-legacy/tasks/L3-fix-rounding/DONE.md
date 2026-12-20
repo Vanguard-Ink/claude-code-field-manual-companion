@@ -1,4 +1,4 @@
-# Done — L3 Fix late-fee rounding
+# Done - L3 Fix late-fee rounding
 
 ## Target (must go fail → pass)
 - tests/acceptance/test_l3_fee_rounding.py
@@ -12,8 +12,8 @@
 - Outputs change only where the exact fee ends in half a cent
 
 ## No regressions
-- `make test`  exits 0
-- `make lint typecheck`  exits 0
+- `python -m pytest`  exits 0
+- `python -m ruff check .` and `python -m mypy`  exits 0
 
 ## Fence (must not change)
 - tests/acceptance/, migrations/, .github/

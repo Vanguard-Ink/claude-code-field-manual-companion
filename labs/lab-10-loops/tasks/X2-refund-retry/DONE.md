@@ -1,12 +1,12 @@
-# Done — Refunds survive a connection reset
+# Done - Refunds survive a connection reset
 
 ## Target (must go fail → pass)
 - tests/acceptance/test_x2_refund_retry.py
   (committed before the task starts)
 
 ## No regressions (must stay pass → pass)
-- `make test`  exits 0
-- `make lint typecheck`  exits 0
+- `python -m pytest`  exits 0
+- `python -m ruff check .` and `python -m mypy`  exits 0
 
 ## Scope (may change; nothing else)
 - packages/billing/ledgerline_billing/refunds.py (new)

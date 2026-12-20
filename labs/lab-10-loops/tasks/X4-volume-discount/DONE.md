@@ -1,12 +1,12 @@
-# Done — Volume discount
+# Done - Volume discount
 
 ## Target (must go fail → pass)
 - tests/acceptance/test_x4_volume_discount.py
   (committed before the task starts)
 
 ## No regressions (must stay pass → pass)
-- `make test`  exits 0
-- `make lint typecheck`  exits 0
+- `python -m pytest`  exits 0
+- `python -m ruff check .` and `python -m mypy`  exits 0
 
 ## Scope (may change; nothing else)
 - packages/billing/ledgerline_billing/discounts.py (new)

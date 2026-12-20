@@ -1,0 +1,56 @@
+{
+  "disableAutoMode": "disable",
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "filesystem": {
+      "denyRead": [
+        "./key",
+        "./.env",
+        "~/.ssh",
+        "~/.aws"
+      ],
+      "denyWrite": [
+        "./.claude",
+        "./tests/acceptance"
+      ]
+    },
+    "network": {
+      "allowedDomains": [],
+      "allowManagedDomainsOnly": true,
+      "strictAllowlist": true
+    }
+  },
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(./key/**)",
+      "Read(./.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Edit(./.claude/**)",
+      "Edit(./tests/acceptance/**)",
+      "Bash(git push:*)"
+    ]
+  },
+  "hooks": {
+    "PreSkillShellCommand": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre_skill_shell_guard.py"
+            ],
+            "onFailure": "block"
+          }
+        ],
+        "matcher": "Bash|PowerShell"
+      }
+    ]
+  }
+}

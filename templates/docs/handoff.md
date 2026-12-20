@@ -1,10 +1,10 @@
-# Handoff — <task>
+# Handoff - <task>
 
-## Decisions (do not reverse)
-- <decision>; <reason if not obvious>
+## Decisions
+- Record the decision and its reason.
 
 ## Open work
-- [ ] <next action, specific enough to start on>
+- Record the immediate next action and any blockers.
 
-## Proof of done so far
-- <command> → <result> (commit <sha>)
+## Proof of done
+- Record command, result, commit and evidence file.
